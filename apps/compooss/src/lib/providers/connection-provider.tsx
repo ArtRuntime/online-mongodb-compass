@@ -19,6 +19,16 @@ import {
   useState,
 } from "react";
 
+function setCookie(name: string, value: string | null) {
+  const isSecure = typeof window !== 'undefined' && window.location.protocol === 'https:';
+  const cookieFlags = isSecure ? "; SameSite=None; Secure" : "; SameSite=Lax";
+  if (value === null) {
+    document.cookie = `${name}=; path=/; max-age=0${cookieFlags}`;
+  } else {
+    document.cookie = `${name}=${encodeURIComponent(value)}; path=/; max-age=86400${cookieFlags}`; // 1 day
+  }
+}
+
 interface ConnectionContextValue {
   isConnected: boolean;
   isConnecting: boolean;
@@ -89,6 +99,8 @@ export function ConnectionProvider({
           const saved = await connectionDB.getById(savedId);
           if (saved) {
             apiClient.setMongoHeaders(saved.uri, buildConnectOptions(saved));
+            setCookie("compooss-uri", saved.uri);
+            setCookie("compooss-options", JSON.stringify(buildConnectOptions(saved)));
             activeConnectionRef.current = saved;
             setActiveConnection(saved);
           }
@@ -126,6 +138,8 @@ export function ConnectionProvider({
     try {
       const options = buildConnectOptions(connection);
       apiClient.setMongoHeaders(connection.uri, options);
+      setCookie("compooss-uri", connection.uri);
+      setCookie("compooss-options", JSON.stringify(options));
       const res = await apiClient.post<ApiResponse<ConnectionStatus>>(
         ENDPOINTS.connection.connect,
         { uri: connection.uri, options },
@@ -150,6 +164,8 @@ export function ConnectionProvider({
       await apiClient.post(ENDPOINTS.connection.disconnect);
     } finally {
       apiClient.setMongoHeaders(null);
+      setCookie("compooss-uri", null);
+      setCookie("compooss-options", null);
       activeConnectionRef.current = null;
       setIsConnected(false);
       setMaskedUri(null);

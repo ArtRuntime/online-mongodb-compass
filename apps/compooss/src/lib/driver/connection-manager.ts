@@ -1,7 +1,7 @@
 import type { MongoClientOptions } from "mongodb";
 import type { ConnectionStatus, ConnectionTestResult } from "@compooss/types";
 import { MongoDriver } from "./mongodb.driver";
-import { headers } from "next/headers";
+import { cookies, headers } from "next/headers";
 
 function maskUri(uri: string): string {
   try {
@@ -39,9 +39,28 @@ class ConnectionManager {
   }
 
   private async getRequestUriAndOptions(): Promise<{ uri: string | null, options: MongoClientOptions }> {
-    const reqHeaders = await headers();
-    const uri = reqHeaders.get("x-mongo-uri");
-    const optionsStr = reqHeaders.get("x-mongo-options");
+    let uri: string | null = null;
+    let optionsStr: string | null = null;
+
+    try {
+      const cookieStore = await cookies();
+      uri = cookieStore.get("compooss-uri")?.value ?? null;
+      if (uri) uri = decodeURIComponent(uri);
+      
+      optionsStr = cookieStore.get("compooss-options")?.value ?? null;
+      if (optionsStr) optionsStr = decodeURIComponent(optionsStr);
+    } catch {
+      // Ignore
+    }
+
+    if (!uri) {
+      try {
+        const reqHeaders = await headers();
+        uri = reqHeaders.get("x-mongo-uri");
+        optionsStr = reqHeaders.get("x-mongo-options");
+      } catch {}
+    }
+
     let options = {};
     if (optionsStr) {
       try {
