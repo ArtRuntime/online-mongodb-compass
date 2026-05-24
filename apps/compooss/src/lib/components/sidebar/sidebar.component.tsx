@@ -4,7 +4,7 @@ import { useConnection } from "@/lib/providers/connection-provider";
 import { useGetDatabases } from "@/lib/services/database/database.service";
 import type { Database } from "@compooss/types";
 import { Button, DatabaseSidebarSkeleton, IconButton, Input } from "@compooss/ui";
-import { AlertTriangle, Plus, RefreshCw, Search } from "lucide-react";
+import { AlertTriangle, Plus, RefreshCw, Search, Github } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useCallback, useMemo, useState } from "react";
 import { CreateDatabaseModal } from "@/lib/components/databases/create-database-modal.component";
@@ -124,30 +124,41 @@ export const Sidebar: React.FC = () => {
         </div>
 
         <div className="p-3 border-t border-border">
-          <div className="text-[10px] text-muted-foreground flex items-center gap-1.5">
-            {isError ? (
-              <>
-                <span className="text-destructive font-medium">●</span>{" "}
-                Disconnected
-              </>
-            ) : (filtered?.length ?? 0) > 0 ? (
-              <>
-                {activeConnection?.color ? (
-                  <span
-                    className="w-2 h-2 rounded-full shrink-0"
-                    style={{ backgroundColor: activeConnection.color }}
-                  />
-                ) : (
-                  <span className="text-primary font-medium">●</span>
-                )}
-                {`Connected — ${filtered?.length ?? 0} databases`}
-              </>
-            ) : (
-              <>
-                <span className="text-muted-foreground font-medium">●</span> Not
-                connected
-              </>
-            )}
+          <div className="flex items-center justify-between">
+            <div className="text-[10px] text-muted-foreground flex items-center gap-1.5">
+              {isError ? (
+                <>
+                  <span className="text-destructive font-medium">●</span>{" "}
+                  Disconnected
+                </>
+              ) : (filtered?.length ?? 0) > 0 ? (
+                <>
+                  {activeConnection?.color ? (
+                    <span
+                      className="w-2 h-2 rounded-full shrink-0"
+                      style={{ backgroundColor: activeConnection.color }}
+                    />
+                  ) : (
+                    <span className="text-primary font-medium">●</span>
+                  )}
+                  {`Connected — ${filtered?.length ?? 0} databases`}
+                </>
+              ) : (
+                <>
+                  <span className="text-muted-foreground font-medium">●</span> Not
+                  connected
+                </>
+              )}
+            </div>
+            <a
+              href="https://github.com/ArtRuntime/online-mongodb-compass"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground hover:text-foreground transition-colors"
+              title="Support on GitHub"
+            >
+              <Github className="h-3.5 w-3.5" />
+            </a>
           </div>
         </div>
       </div>

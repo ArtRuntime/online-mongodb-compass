@@ -23,7 +23,22 @@ A small, fully functional, online web version of MongoDB Compass. Manage your Mo
 
 ## Deployment
 
-Ready for the world? You can deploy this easily to platforms like Vercel, Railway, or Render. Because the backend is entirely stateless and connection-pooled by URI, it will automatically scale and work seamlessly out of the box.
+Ready for the world? You can deploy this easily to platforms like Vercel, Heroku, or Render. Because the backend is entirely stateless and connection-pooled by URI, it will automatically scale and work seamlessly out of the box.
+
+### Vercel
+Host your own instance of Online Mongo Compass on Vercel using the button below.
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FArtRuntime%2Fonline-mongodb-compass)
+
+### Render
+Host your own instance of Online Mongo Compass on Render using the button below.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/ArtRuntime/online-mongodb-compass)
+
+### Heroku
+Host your own instance of Online Mongo Compass on Heroku using the button below.
+
+[![Deploy on Heroku](https://www.herokucdn.com/deploy/button.svg)](https://heroku.com/deploy?template=https://github.com/ArtRuntime/online-mongodb-compass/tree/main)
 
 ## Credits
 

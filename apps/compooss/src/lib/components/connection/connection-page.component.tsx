@@ -5,7 +5,7 @@ import { useConnection } from "@/lib/providers/connection-provider";
 import { apiClient } from "@/lib/config/api.config";
 import { ENDPOINTS } from "@/lib/constants";
 import type { SavedConnection } from "@compooss/types";
-import { Leaf } from "lucide-react";
+import { Leaf, Github } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
@@ -165,6 +165,15 @@ export const ConnectionPage: React.FC = () => {
             Compooss
           </span>
         </div>
+        <a
+          href="https://github.com/ArtRuntime/online-mongodb-compass"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex items-center gap-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors px-2.5 py-1.5 rounded-md hover:bg-muted/50"
+        >
+          <Github className="h-4 w-4" />
+          <span className="hidden sm:inline">Support on GitHub</span>
+        </a>
       </div>
 
       <div className="flex-1 flex overflow-hidden">
